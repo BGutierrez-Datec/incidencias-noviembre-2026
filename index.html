@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría de Incidencias & Degradación de Servicios | Noviembre 2026</title>
+  <meta name="description" content="Reporte interactivo de incidencias, rendimiento, telemetría Cloud Monitoring y eventos Cloud Logging en producción - DATEC DevOps & SRE">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura (Scroll Progress) -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Header Superior Fijo -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>SRE & DevOps Post-Mortem</h1>
+          <span>DATEC Cloud Infrastructure • Noviembre 2026</span>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span class="badge badge-sre">GKE egx-cluster</span>
+        <span class="badge badge-live">Ambiente Producción</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="main-content">
+
+    <!-- Sección Hero / Resumen Global -->
+    <section class="hero-section">
+      <div class="hero-tag">Reporte de Auditoría Técnica y Rendimiento</div>
+      <h2 class="hero-title">Impacto de Despliegues y Degradación de Servicios</h2>
+      <p class="hero-desc">
+        Trazabilidad cronológica interactiva de cambios introducidos durante Noviembre de 2026 en los 4 repositorios nucleares. Análisis de causas raíz, eventos en Cloud Logging y contrastes con Cloud Monitoring.
+      </p>
+
+      <!-- Grid de Métricas de Alto Impacto -->
+      <div class="metrics-grid">
+        <div class="metric-card danger">
+          <div class="metric-icon">⚠️</div>
+          <div class="metric-value">71</div>
+          <div class="metric-label">Desalojos de Nodos (Evictions) en GKE por MemoryPressure</div>
+        </div>
+        <div class="metric-card danger">
+          <div class="metric-icon">📈</div>
+          <div class="metric-value">14.2 GB</div>
+          <div class="metric-label">Pico de Fuga de RAM en Catalog (Falta de límites y paginación)</div>
+        </div>
+        <div class="metric-card warning">
+          <div class="metric-icon">⏱️</div>
+          <div class="metric-value">1 req/pod</div>
+          <div class="metric-label">Cuello de Botella en KYC (Serialización por HeavyPixels)</div>
+        </div>
+        <div class="metric-card purple">
+          <div class="metric-icon">🔒</div>
+          <div class="metric-value">HTTP 503</div>
+          <div class="metric-label">Riesgo Fail-Closed en Sales por Acoplamiento de Referidos</div>
+        </div>
+        <div class="metric-card info">
+          <div class="metric-icon">📱</div>
+          <div class="metric-value">&lt;25 FPS</div>
+          <div class="metric-label">Jank en Móvil (Filtros BackdropFilter y Retención de Saldo QR)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Controles y Filtros Interactivos -->
+    <div class="filter-sticky-wrapper">
+      <div class="filter-controls">
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="all">
+            Todos los Servicios <span class="count-tag">8</span>
+          </button>
+          <button class="filter-btn" data-filter="core">
+            EGX-backend-CORE <span class="count-tag">2</span>
+          </button>
+          <button class="filter-btn" data-filter="one">
+            DLABS-EGX-backend-ONE <span class="count-tag">3</span>
+          </button>
+          <button class="filter-btn" data-filter="auth">
+            DLABS-ONBOARDING-backend-AUTH <span class="count-tag">2</span>
+          </button>
+          <button class="filter-btn" data-filter="flutter">
+            DLABS-APP-mobile-FLUTTER <span class="count-tag">1</span>
+          </button>
+        </div>
+        <div class="filter-select-wrapper">
+          <select id="severityFilter" class="severity-select" aria-label="Filtrar por severidad">
+            <option value="all">Todas las Severidades</option>
+            <option value="critica">Severidad: Crítica</option>
+            <option value="alta">Severidad: Alta</option>
+            <option value="media">Severidad: Media</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Línea de Tiempo Interactiva -->
+    <section class="timeline-section" id="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-items">
+
+        <!-- Item 1: Colisión de IDs -->
+        <article class="timeline-item media" data-service="one" data-severity="media">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">04 Nov 2026</span>
+                <span class="repo-pill">DLABS-EGX-backend-ONE</span>
+                <span class="severity-pill media">Media</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Backend Core]</span>
+            </div>
+            <h3 class="incident-title">IEO-155: Colisión de Identificadores de Pedidos con CORE Legado</h3>
+            <div class="incident-meta-pr">
+              PRs #155, #156, #157 <span>•</span> Commit <code>c7f21a4</code> <span>•</span> Pase a Producción <code>release/1.0</code>
+            </div>
+            <p class="incident-body">
+              Se detectó interferencia operativa por solapamiento de secuencias numéricas entre las órdenes de EGX Store generadas en ONE y las órdenes del backend CORE histórico.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Diagnóstico & Solución</div>
+              <p>Inyección del prefijo <code>S</code> (<code>EGXSTORE</code>) en la generación correlativa de órdenes para asegurar idempotencia y evitar conflictos de despacho en almacenes compartidos.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2: KYC Biométrico Cuello de Botella -->
+        <article class="timeline-item critica" data-service="auth" data-severity="critica">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">09 Nov 2026</span>
+                <span class="repo-pill">DLABS-ONBOARDING-backend-AUTH</span>
+                <span class="severity-pill critica">Crítica</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Identidad & Verificación]</span>
+            </div>
+            <h3 class="incident-title">ODE-XXX: Serialización Severa de Concurrencia y Presión de GC en KYC Biométrico</h3>
+            <div class="incident-meta-pr">
+              PR #384 <span>•</span> Commit <code>6cd75d0</code> <span>•</span> Módulo Verification / AWS Rekognition & OCR
+            </div>
+            <p class="incident-body">
+              El despliegue de validación de cédulas con OCR y prueba de vida introdujo un cuello de botella crítico en el semáforo interno de memoria <code>LocalOcrGate.cs</code>.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Telemetría Cloud Monitoring & Causa Raíz</div>
+              <div class="code-block">// LocalOcrGate.cs - Umbral que colapsó la concurrencia:
+private const long HeavyPixels = 24_000_000; // Fotos &gt;24MP serializan a 1 pod</div>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                <li><strong>Serialización:</strong> Cualquier foto estándar de smartphone moderno (&gt;12MP o HDR) superaba el umbral, forzando concurrencia máxima de <strong>1 solicitud activa por pod</strong>. Latencias escalaron de 1.8s a &gt;35s.</li>
+                <li><strong>Presión Extrema en GC:</strong> <code>FaceBox</code> declarada como clase de referencia produjo más de <strong>210,000 asignaciones por carnet</strong>, congelando hilos en recolecciones Gen 0/1/2.</li>
+                <li><strong>Cascada Síncrona:</strong> Invocaciones bloqueantes a OpenAI para corrección tipográfica.</li>
+              </ul>
+            </div>
+            <div class="card-footer-action">
+              <span class="impact-badge">⚠️ Latencia degradada a &gt;35s por usuario</span>
+              <button class="expand-details-btn">Ver Telemetría y Causa Raíz ↓</button>
+            </div>
+            <div class="card-expanded-content">
+              <p><strong>Remediación SRE:</strong> Se implementó compuerta de calidad adversarial <code>ADV-01</code> (<code>KycAdversarialTests.cs</code>) y fuzzing en decodificación SkiaSharp. Se optimizó <code>DecodeCore(wantPixels: false)</code> y se estructuró <code>FaceBox</code> para reducir el allocation rate a cero.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3: Fuga de Memoria Masiva en Catalog (Lucy) -->
+        <article class="timeline-item critica" data-service="core" data-severity="critica">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">11 Nov 2026</span>
+                <span class="repo-pill">EGX-backend-CORE</span>
+                <span class="severity-pill critica">Crítica</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Integraciones & Catálogo]</span>
+            </div>
+            <h3 class="incident-title">INC-CAT-01: Fuga de Memoria en Catálogo y 71 Desalojos Forzados en GKE</h3>
+            <div class="incident-meta-pr">
+              PRs #1152, #1153, #1154 <span>•</span> Commit <code>c331957b</code> <span>•</span> Integración EGX Commerce (Lucy)
+            </div>
+            <p class="incident-body">
+              La sincronización de stock y variantes con Lucy Commerce ejecutaba consultas a Entity Framework Core sin filtrado ni paginación, cargando la base de datos histórica en memoria cada 10 minutos.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Consulta Vulnerable en LucyCommerceCatalogSource.cs</div>
+              <div class="code-block">var variants = await _context.Variants
+    .IgnoreQueryFilters()
+    .Include(v => v.Product).ThenInclude(p => p.Images)
+    .AsSplitQuery()
+    .ToListAsync(); // Carga de decenas de miles de entidades sin paginación</div>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                <li><strong>Cloud Monitoring:</strong> Consumo de RAM escaló de 2.0 GiB a <strong>14.2 GiB por pod</strong> en <code>deploy-catalog</code> y <code>deploy-catalog-worker</code>.</li>
+                <li><strong>Cloud Logging / Kubelet:</strong> Ausencia de <code>limits.memory</code> en cgroups provocó <code>NodeMemoryPressure</code> y <strong>71 desalojos (Evictions)</strong> acumulados en los nodos <code>gk3-...-2kse</code> y <code>gk3-...-2g7v</code>.</li>
+                <li><strong>Impacto Colateral:</strong> El 17 de noviembre se desalojó un pod de Ventas (<code>deploy-egxone-sales</code>) al residir en el mismo nodo físico sin reglas de antiafinidad.</li>
+              </ul>
+            </div>
+            <div class="card-footer-action">
+              <span class="impact-badge">🔥 71 Evictions y saturación de nodos físicos</span>
+              <button class="expand-details-btn">Ver Telemetría y Causa Raíz ↓</button>
+            </div>
+            <div class="card-expanded-content">
+              <p><strong>Remediación Inmediata:</strong> Aplicación de cgroups estrictos (<code>requests: 2Gi</code>, <code>limits: 6Gi</code>), PodDisruptionBudget (<code>minAvailable: 1</code>) y antiafinidad física. Solución de código en PR #1174 mediante keyset pagination determinística en lotes de 1,000 variantes ordenadas por <code>VariantId</code>.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4: Acoplamiento de Referidos en Sales -->
+        <article class="timeline-item critica" data-service="one" data-severity="critica">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">16-17 Nov 2026</span>
+                <span class="repo-pill">DLABS-EGX-backend-ONE</span>
+                <span class="severity-pill critica">Crítica</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Arquitectura & Marketing]</span>
+            </div>
+            <h3 class="incident-title">ARCH-02: Anti-Patrón de Acoplamiento y Riesgo Fail-Closed (HTTP 503) en Checkout</h3>
+            <div class="incident-meta-pr">
+              PRs #170, #172, #173 <span>•</span> Commits <code>4d91b2e</code>, <code>8e02fa1</code> <span>•</span> Módulo Referidos v1 dentro de Sales
+            </div>
+            <p class="incident-body">
+              Se fusionó el módulo completo de Referidos (14 controladores ajenos a compras) directamente dentro de <code>EgxOne.Sales.Api</code> y 6 background workers en <code>EgxOne.Sales.Worker</code>.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Riesgo de Disponibilidad Sistémica</div>
+              <p>
+                <code>AccessGrantMiddleware</code> interceptaba cada llamada transaccional (<code>/api/carts</code>, <code>/api/checkouts</code>, <code>/api/payments</code>) consultando la tabla <code>referrals.program_settings</code>. Ante cualquier inconsistencia de base de datos o timeout en marketing, el middleware respondía <strong>HTTP 503 (Fail-Closed)</strong>, bloqueando compras en toda la plataforma.
+              </p>
+              <div class="code-block">// Mitigación de emergencia aplicada en PR #173:
+REFERRALS_ENABLED="false" // Interruptor global para desconectar el módulo</div>
+            </div>
+            <div class="card-footer-action">
+              <span class="impact-badge">🛑 Checkout condicionado a marketing</span>
+              <button class="expand-details-btn">Ver Telemetría y Causa Raíz ↓</button>
+            </div>
+            <div class="card-expanded-content">
+              <p><strong>Remediación Arquitectónica:</strong> Extracción completa en PR #174 y PR #176 a un microservicio independiente (<code>EgxOne.Referrals.Api</code> y <code>Worker</code>) con base de datos segregada <code>egxone_referrals</code> (PR #175), pasando a integración asíncrona guiada por eventos (EDA).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5: Falla de Seguridad en Step-Up PIN -->
+        <article class="timeline-item alta" data-service="auth" data-severity="alta">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">16 Nov 2026</span>
+                <span class="repo-pill">DLABS-ONBOARDING-backend-AUTH</span>
+                <span class="severity-pill alta">Alta</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Seguridad & Auth]</span>
+            </div>
+            <h3 class="incident-title">SEC-01: Falla de Validación en Elevación de Privilegios (Step-Up ActionToken)</h3>
+            <div class="incident-meta-pr">
+              PR #398 <span>•</span> Commit <code>c801e9a</code> <span>•</span> Validación de PIN de Transacción
+            </div>
+            <p class="incident-body">
+              Se detectó un defecto lógico en la emisión del token transaccional de seguridad (<code>ActionToken</code>): ante el ingreso de un PIN inválido, la excepción no abortaba la ejecución y retornaba un token válido hacia el frontend móvil.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Impacto en Seguridad Transaccional</div>
+              <p>Permitía autorizar operaciones protegidas en wallet sin verificación estricta del factor de autenticación. Se corrigió forzando rechazo inmediato con HTTP 401 y bloqueo de emisión.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6: Segregación Definitiva de Referidos -->
+        <article class="timeline-item alta" data-service="one" data-severity="alta">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">18-20 Nov 2026</span>
+                <span class="repo-pill">DLABS-EGX-backend-ONE</span>
+                <span class="severity-pill alta">Alta</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo DevOps & SRE]</span>
+            </div>
+            <h3 class="incident-title">SRE-03: Desacoplamiento de Base de Datos y Creación de Standalone Referrals Worker</h3>
+            <div class="incident-meta-pr">
+              PR #174, #175, #176 <span>•</span> Manifests K8s, CI/CD Workflows y DB <code>egxone_referrals</code>
+            </div>
+            <p class="incident-body">
+              Para contener el radio de explosión en producción, se separaron los workers de marketing fuera de <code>deploy-egxone-sales-worker</code>, creando el despliegue independiente <code>deploy-egxone-referrals-worker</code> con contenedor y cadena de conexión segregada.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Estabilidad Post-Segregación</div>
+              <p>El servicio de Ventas redujo su memoria de trabajo un -20.8% y estabilizó el CPU a 25.4m promedio, eliminando la contención de conexiones en Cloud SQL <code>egx-prd</code>.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 7: Bugs de Persistencia y Fallo en Despliegue CI/CD -->
+        <article class="timeline-item alta" data-service="one" data-severity="alta">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">23-24 Nov 2026</span>
+                <span class="repo-pill">DLABS-EGX-backend-ONE</span>
+                <span class="severity-pill alta">Alta</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Checkout & CI/CD]</span>
+            </div>
+            <h3 class="incident-title">IEO-128: Fallo en Pipeline de Producción y Bug Silencioso de Persistencia</h3>
+            <div class="incident-meta-pr">
+              PR #186 (Fix persistencia) <span>•</span> PR #187 (Pase a Prod) <span>•</span> Pipeline GitHub Actions #45318822212
+            </div>
+            <p class="incident-body">
+              Se suscitaron dos anomalías consecutivas: la API de cobro por vertical respondía 200 OK sin persistir cambios en base de datos (falta de <code>SaveChangesAsync</code>), y el pase a producción del 23/11 falló por omitir <code>actions/checkout@v5</code> en el job de despliegue.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Intervención Manual Inconsistente en GKE</div>
+              <p>
+                Al fallar el pipeline, se crearon recursos manualmente en caliente configurando <code>deploy-egxone-referrals-worker</code> con la imagen errónea de Sales Worker (<code>egxone-sales-worker:2cc8b45</code>) e inyectando variables en el secret de ventas, generando desviación de configuración (configuration drift).
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 8: Flutter Móvil - Falta de Idempotencia y UI Jank -->
+        <article class="timeline-item critica" data-service="flutter" data-severity="critica">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">24-25 Nov 2026</span>
+                <span class="repo-pill">DLABS-APP-mobile-FLUTTER</span>
+                <span class="severity-pill critica">Crítica</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo Mobile Frontend]</span>
+            </div>
+            <h3 class="incident-title">APP-01: Retención de Saldo en Pagos QR y Caída Gráfica (&lt;25 FPS) en SuperApp</h3>
+            <div class="incident-meta-pr">
+              PR #683 (Prod v1.0.14) <span>•</span> PRs #696–#742 (Figma UI Tandas 1-3) <span>•</span> PR #743 (IEO-29)
+            </div>
+            <p class="incident-body">
+              El despliegue precipitado de más de 40 PRs en menos de 48 horas alteró la arquitectura de renderizado y el flujo transaccional de pagos de la aplicación móvil.
+            </p>
+            <div class="telemetry-callout">
+              <div class="callout-title">Degradación en Experiencia y Concurrencia</div>
+              <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary);">
+                <li><strong>Falta de Idempotencia en Pagos QR:</strong> En v1.0.14, el usuario que presionaba «Salir y cancelar» en el cobro QR no enviaba evento de cancelación al backend. El saldo quedaba retenido en EGX Cash y la orden bloqueada hasta el vencimiento del TTL.</li>
+                <li><strong>UI Jank Severo (&lt;25 FPS):</strong> Físicas de resorte y filtros <code>BackdropFilter</code> sin <code>RepaintBoundary</code> forzaron a la GPU móvil a recomputar desenfoques en cada cuadro, causando congelamientos perceptibles en Android gama baja/media.</li>
+                <li><strong>Tormenta HTTP 409 al Backend:</strong> Rediseño de carrito sin <em>debouncing</em> disparaba mutaciones concurrentes a <code>/api/carts</code> ante toques rápidos, saturando la API de Ventas.</li>
+              </ul>
+            </div>
+            <div class="card-footer-action">
+              <span class="impact-badge">📱 Saldo retenido & degradación gráfica</span>
+              <button class="expand-details-btn">Ver Telemetría y Causa Raíz ↓</button>
+            </div>
+            <div class="card-expanded-content">
+              <p><strong>Mitigación en Curso:</strong> En backend se desplegó el PR #193 para permitir cancelación explícita del pago QR abandonado y liberación inmediata del saldo, complementado en frontend móvil con el PR #743.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 9: Keyset Pagination y Filtro CORE -->
+        <article class="timeline-item media" data-service="core" data-severity="media">
+          <div class="timeline-node-dot"></div>
+          <div class="incident-card">
+            <div class="card-header-top">
+              <div class="header-badges">
+                <span class="date-pill">25-26 Nov 2026</span>
+                <span class="repo-pill">EGX-backend-CORE & ONE</span>
+                <span class="severity-pill media">Media</span>
+              </div>
+              <span class="author-anonymized">Autor: [Equipo DevOps & SRE]</span>
+            </div>
+            <h3 class="incident-title">ESTAB-01: Keyset Pagination en Catálogo y Filtrado Estricto de Pedidos por Vertical</h3>
+            <div class="incident-meta-pr">
+              PR #1174 (CORE) <span>•</span> PR #194 (ONE - IEO-178) <span>•</span> Certificación y Staging
+            </div>
+            <p class="incident-body">
+              Se consolidaron las soluciones definitivas de arquitectura: paginación keyset determinística por bloques en el worker de catálogo y corrección del endpoint de pedidos del CORE (PR #194), que anteriormente consultaba órdenes sin filtro, exponiendo transacciones ajenas a EGX Store.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Sección de Matriz Comparativa de Telemetría -->
+    <section class="matrix-section">
+      <div class="section-header">
+        <h2>Comparativa de Telemetría: Cloud Monitoring & Cloud Logging</h2>
+        <p>Contraste cuantitativo de rendimiento antes, durante y después de los incidentes de Noviembre 2026.</p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Microservicio / Módulo</th>
+              <th>Período Normal (Pre-Incidente)</th>
+              <th>Período Degradado (Noviembre)</th>
+              <th>Estado Actual Mitigado</th>
+              <th>Eventos Clave en Cloud Logging</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-service">Catalog API & Worker (CORE)</td>
+              <td>RAM: ~2.0 GiB<br>CPU: ~120m</td>
+              <td class="cell-bad">RAM: 10.0 a 14.2 GiB<br>CPU: &gt;1800m</td>
+              <td class="cell-good">RAM: &lt;6.0 GiB (cgroup limit)<br>Paginación keyset activa</td>
+              <td>71 desalojos <code>NodeMemoryPressure</code>, Hangfire timeouts.</td>
+            </tr>
+            <tr>
+              <td class="cell-service">Sales API & Worker (ONE)</td>
+              <td>RAM: 125 MB<br>CPU: 32m</td>
+              <td class="cell-bad">Desalojo colateral (17-Nov)<br>Riesgo HTTP 503 en checkout</td>
+              <td class="cell-good">RAM: 132.9 MB<br>CPU: 25.4m (-20.8%)</td>
+              <td><code>libgssapi_krb5.so.2 missing</code>, retries a referrals.</td>
+            </tr>
+            <tr>
+              <td class="cell-service">Authority / KYC (AUTH)</td>
+              <td>Latencia: 1.8s<br>Concurrencia: &gt;15 req/s</td>
+              <td class="cell-bad">Latencia: &gt;35s<br>Concurrencia: 1 req/pod</td>
+              <td class="cell-good">Latencia: ~2.1s<br>Fuzzing y test ADV-01</td>
+              <td>Pausas masivas de GC Gen 0/1/2, encolamiento en gate.</td>
+            </tr>
+            <tr>
+              <td class="cell-service">SuperApp Móvil (FLUTTER)</td>
+              <td>Tasa de refresco: 60 FPS<br>Flujo de cobro fluido</td>
+              <td class="cell-bad">FPS: &lt;25 FPS (Jank)<br>Saldo QR colgado sin cancel</td>
+              <td class="cell-good">Cancelación QR activa (IEO-29)<br>Optimización de modales</td>
+              <td>Reintentos HTTP 409 en carrito, errores de red concurrentes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Directivas de Gobernanza y Aprendizajes SRE -->
+      <div class="section-header" style="margin-top: 2rem;">
+        <h2>Directivas de Estabilidad & Lecciones Aprendidas</h2>
+        <p>Acciones obligatorias aplicadas en el ciclo de vida de desarrollo e infraestructura.</p>
+      </div>
+
+      <div class="directives-grid">
+        <div class="directive-card">
+          <div class="directive-number">REGLA 01</div>
+          <h3>Límites cgroup Obligatorios en Kubernetes</h3>
+          <p>Ningún despliegue Burstable podrá carecer de <code>limits.memory</code>. La ausencia de topes expone el clúster entero a desalojos en cascada.</p>
+        </div>
+        <div class="directive-card">
+          <div class="directive-number">REGLA 02</div>
+          <h3>Paginación y Selección Estricta en Consultas</h3>
+          <p>Prohibido el uso de <code>.ToListAsync()</code> en colecciones históricas sin paginación (Keyset/Cursor) ni proyección explícita vía <code>.Select()</code>.</p>
+        </div>
+        <div class="directive-card">
+          <div class="directive-number">REGLA 03</div>
+          <h3>Segregación de Dominios y Tolerancia Fail-Open</h3>
+          <p>Servicios nucleares como Ventas jamás deben depender de módulos no críticos (marketing/referidos) en modo Fail-Closed.</p>
+        </div>
+        <div class="directive-card">
+          <div class="directive-number">REGLA 04</div>
+          <h3>Idempotencia y Amortiguación Cliente (Debounce)</h3>
+          <p>Todo flujo transaccional debe soportar cancelación explícita e idempotente, acompañando las llamadas de mutación con debounce en interfaces móviles.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>Reporte Técnico de Auditoría e Infraestructura Cloud • Noviembre 2026</p>
+      <div class="footer-links">
+        <a href="#timeline">Línea de Tiempo</a>
+        <a href="https://github.com/BGutierrez-Datec/incidencias-noviembre-2026" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--text-muted);">
+        Elaborado por Clawy (DevOps & SRE Agent) para DATEC LTDA. Todos los datos de autoría han sido rigurosamente anonimizados.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
